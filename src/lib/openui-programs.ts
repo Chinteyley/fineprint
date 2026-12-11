@@ -201,7 +201,32 @@ export function buildFollowupProgram(
   ].join("\n");
 }
 
+const COMPONENT_STATEMENT = /^\w+ = (?!Query\(|Mutation\()(?:[A-Z]\w*\(|@Each\()/;
+const DATA_STATEMENT = /^\w+ = (?:Query|Mutation)\(/;
+
+// Streams top-down: state, then `root`, then its components, then data and derived values.
+// Forward references are legal (spec 2.3), so the layout renders as it arrives and the large
+// Query defaults blob fills it in last instead of blocking the first paint.
+export function orderForStreaming(program: string): string {
+  const lines = program.split("\n");
+  const state = lines.filter((l) => l.startsWith("$"));
+  const root = lines.filter((l) => l.startsWith("root = "));
+  const components = lines.filter((l) => !l.startsWith("root = ") && COMPONENT_STATEMENT.test(l));
+  const data = lines.filter((l) => DATA_STATEMENT.test(l));
+  const placed = new Set([...state, ...root, ...components, ...data]);
+  const derived = lines.filter((l) => !placed.has(l));
+  return [...state, ...root, ...components, ...data, ...derived].join("\n");
+}
+
 export function generateProgramForView(
+  doc: ContractDocument,
+  view: ViewMode,
+  options?: { tone?: ToneMode; focusClauseId?: string; prompt?: string }
+): string {
+  return orderForStreaming(buildProgramForView(doc, view, options));
+}
+
+function buildProgramForView(
   doc: ContractDocument,
   view: ViewMode,
   options?: { tone?: ToneMode; focusClauseId?: string; prompt?: string }

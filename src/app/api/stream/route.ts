@@ -105,6 +105,9 @@ function resolveLiveLLM(req: Request, body: StreamRequestBody) {
   return null;
 }
 
+// Instant mode paces its slices; raise it (e.g. 55) to stream at roughly real-LLM speed for demos.
+const INSTANT_CHUNK_DELAY_MS = Number(process.env.FINEPRINT_CHUNK_DELAY_MS ?? 8);
+
 function sseLine(payload: Record<string, unknown>): Uint8Array {
   return new TextEncoder().encode(`data: ${JSON.stringify(payload)}\n\n`);
 }
@@ -124,7 +127,7 @@ async function streamInstantProgram(
     for (let offset = 0; offset < line.length; offset += step) {
       const chunk = line.slice(offset, offset + step);
       controller.enqueue(sseLine({ type: "chunk", text: chunk }));
-      await new Promise((r) => setTimeout(r, 8));
+      await new Promise((r) => setTimeout(r, INSTANT_CHUNK_DELAY_MS));
     }
   }
   controller.enqueue(sseLine({ type: "done" }));

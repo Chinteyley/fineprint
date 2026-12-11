@@ -442,7 +442,8 @@ const ExposureStrip = defineComponent({
       },
       {
         label: "Leverage Score",
-        value: `${props.leverageScore}/100`,
+        // leverageScore reads from the docState Query, which streams in after the layout.
+        value: props.leverageScore == null ? "—" : `${props.leverageScore}/100`,
         sub: props.leverageScore >= 75 ? "Strong walk-away posture" : "Moderate market leverage",
         accent: "text-[#F5F4F0]",
       },
