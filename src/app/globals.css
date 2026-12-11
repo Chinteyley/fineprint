@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b0c0e;
+  color: #f5f4f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature Burn the Chat ember-wipe transition */
+@keyframes burnWipeUp {
+  0% {
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1) saturate(1);
+    opacity: 1;
+  }
+  20% {
+    filter: brightness(1.08) sepia(0.25) saturate(1.5);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(1.35) sepia(0.6) saturate(2);
+    opacity: 0.92;
+  }
+}
+
+@keyframes emberSweepUp {
+  0% {
+    bottom: 0%;
+    opacity: 0.95;
+  }
+  100% {
+    bottom: 100%;
+    opacity: 0.2;
+  }
+}
+
+.burn-wipe-active {
+  animation: burnWipeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.burn-ember-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 60;
+  background: linear-gradient(
+    to top,
+    rgba(234, 88, 12, 0),
+    rgba(249, 115, 22, 0.95) 45%,
+    rgba(253, 224, 71, 0.95) 60%,
+    rgba(239, 68, 68, 0.7) 80%,
+    rgba(11, 12, 14, 0)
+  );
+  box-shadow:
+    0 0 36px 12px rgba(249, 115, 22, 0.75),
+    0 0 70px 24px rgba(234, 88, 12, 0.45);
+  animation: emberSweepUp 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c0e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
