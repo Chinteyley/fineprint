@@ -1,10 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import { createParser, generateSystemPrompt } from "@openuidev/lang-core";
+import {
+  createParser,
+  createStreamingParser,
+  generateSystemPrompt,
+  isReactiveSchema,
+} from "@openuidev/lang-core";
 import { analyzeCustomContract } from "../lib/analyzer";
 import { calcSavingsFn, formatUsdFn, riskLabelFn } from "../lib/openui-functions";
 import { generateProgramForView } from "../lib/openui-programs";
 import {
+  FilterBarSchema,
   FINEPRINT_TOOL_SPECS,
+  LeverageDialSchema,
+  ScenarioControlsSchema,
   fineprintCoreLibrary,
   getFineprintLibrarySpec,
 } from "../lib/openui-schemas";
@@ -58,6 +66,25 @@ describe("Fineprint OpenUI Lang 1.0 engine", () => {
         expect(result.meta.unresolved).toEqual([]);
       }
     }
+  });
+
+  test("streamed programs paint the Workspace before the docState Query arrives", () => {
+    const views: ViewMode[] = ["triage", "redline", "scenarios", "email", "followup"];
+    for (const view of views) {
+      const program = generateProgramForView(PRESET_CONTRACTS[0], view);
+      const beforeQuery = program.slice(0, program.indexOf("docState = Query("));
+      const result = createStreamingParser(schema, fineprintCoreLibrary.root).set(beforeQuery);
+      expect(result.root?.typeName).toBe("Workspace");
+    }
+  });
+
+  test("bound $variable props keep their reactive mark so other components see slider moves", () => {
+    const { exitMultiple, tenureMonths, earlyExitMonth, rentBump } = ScenarioControlsSchema.shape;
+    for (const prop of [exitMultiple, tenureMonths, earlyExitMonth, rentBump]) {
+      expect(isReactiveSchema(prop)).toBe(true);
+    }
+    expect(isReactiveSchema(FilterBarSchema.shape.activeSeverity)).toBe(true);
+    expect(isReactiveSchema(LeverageDialSchema.shape.tone)).toBe(true);
   });
 
   test("custom pasted contract heuristic analyzer generates valid OpenUI Lang 1.0", () => {

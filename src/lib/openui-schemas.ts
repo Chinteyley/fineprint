@@ -77,7 +77,7 @@ export const ExposureStripSchema = z.object({
 });
 
 export const FilterBarSchema = z.object({
-  activeSeverity: reactive(z.string()).describe("Reactive $severity filter variable"),
+  activeSeverity: reactive(z.string().describe("Reactive $severity filter variable")),
   totalCount: z.number().describe("Total clause count"),
   criticalCount: z.number().describe("Critical clause count"),
   negotiateCount: z.number().describe("Negotiate clause count"),
@@ -119,7 +119,7 @@ export const RedlineDiffSchema = z.object({
 });
 
 export const LeverageDialSchema = z.object({
-  tone: reactive(z.string()).describe("Reactive $tone variable: collaborative, balanced, or firm"),
+  tone: reactive(z.string().describe("Reactive $tone variable: collaborative, balanced, or firm")),
   leverageScore: z.number().describe("Negotiation leverage score 0-100"),
   onCollaborative: action().optional().describe("Action setting $tone to collaborative"),
   onBalanced: action().optional().describe("Action setting $tone to balanced"),
@@ -128,10 +128,10 @@ export const LeverageDialSchema = z.object({
 
 export const ScenarioControlsSchema = z.object({
   category: z.enum(["lease", "offer", "msa", "custom"]).describe("Contract category"),
-  exitMultiple: reactive(z.number()).describe("Reactive $exitMultiple slider/preset"),
-  tenureMonths: reactive(z.number()).describe("Reactive $tenureMonths slider"),
-  earlyExitMonth: reactive(z.number()).describe("Reactive $earlyExitMonth slider"),
-  rentBump: reactive(z.number()).describe("Reactive $rentBump percentage slider"),
+  exitMultiple: reactive(z.number().describe("Reactive $exitMultiple slider/preset")),
+  tenureMonths: reactive(z.number().describe("Reactive $tenureMonths slider")),
+  earlyExitMonth: reactive(z.number().describe("Reactive $earlyExitMonth slider")),
+  rentBump: reactive(z.number().describe("Reactive $rentBump percentage slider")),
 });
 
 export const ScenarioChartSchema = z.object({
