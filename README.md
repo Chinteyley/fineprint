@@ -1,6 +1,8 @@
 # Fineprint — Zero-Chat Contract, Lease & Job Offer Negotiator
 
 > **Built for the OpenUI "Burn The Chat" Buildathon (Application Track)**
+>
+> **Live demo:** https://fineprint-openui.vercel.app
 
 People paste leases, startup equity offers, and freelance MSAs into ChatGPT and get a 1,000-word wall of passive markdown text. **Fineprint literally burns the chat**: zero chat bubbles, zero prose walls—the entire viewport *is* a living **OpenUI Lang 1.0** workspace that morphs into the exact bespoke decision screen for each step of contract negotiation.
 
