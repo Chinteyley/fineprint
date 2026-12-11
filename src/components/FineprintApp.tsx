@@ -536,7 +536,12 @@ export function FineprintApp() {
 
       {/* Burn the Chat Comparison Overlay */}
       {showBurnWall && activeDoc ? (
-        <BurnOverlay doc={activeDoc} onBurnComplete={() => setShowBurnWall(false)} />
+        <BurnOverlay
+          doc={activeDoc}
+          // The workspace re-streams under the burn, so the wipe uncovers the UI assembling.
+          onBurnStart={() => void streamScreen(activeDoc, view, { tone })}
+          onBurnComplete={() => setShowBurnWall(false)}
+        />
       ) : null}
 
       {/* Live OpenUI Lang 1.0 Inspector Drawer */}

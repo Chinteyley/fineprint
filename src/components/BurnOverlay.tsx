@@ -6,15 +6,17 @@ import type { ContractDocument } from "@/lib/types";
 
 interface BurnOverlayProps {
   doc: ContractDocument;
+  onBurnStart?: () => void;
   onBurnComplete: () => void;
 }
 
-export function BurnOverlay({ doc, onBurnComplete }: BurnOverlayProps) {
+export function BurnOverlay({ doc, onBurnStart, onBurnComplete }: BurnOverlayProps) {
   const [burning, setBurning] = useState(false);
 
   const triggerBurn = () => {
     if (burning) return;
     setBurning(true);
+    onBurnStart?.();
     setTimeout(() => {
       onBurnComplete();
     }, 560);
